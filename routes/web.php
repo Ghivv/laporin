@@ -1,10 +1,12 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Mahasiswa\DashboardController as MahasiswaDashboardController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('landing');
 })->name('landing');
 
 Route::middleware('guest')->group(function (): void {
@@ -23,16 +25,12 @@ Route::prefix('mahasiswa')
     ->name('mahasiswa.')
     ->middleware(['auth', 'role:mahasiswa'])
     ->group(function (): void {
-        Route::get('/dashboard', function () {
-            return 'Dashboard Mahasiswa — '.auth()->user()->name;
-        })->name('dashboard');
+        Route::get('/dashboard', [MahasiswaDashboardController::class, 'index'])->name('dashboard');
     });
 
 Route::prefix('admin')
     ->name('admin.')
     ->middleware(['auth', 'role:admin'])
     ->group(function (): void {
-        Route::get('/dashboard', function () {
-            return 'Dashboard Admin — '.auth()->user()->name;
-        })->name('dashboard');
+        Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
     });
